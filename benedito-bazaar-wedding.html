@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Benedito-Bazaar Nuptial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Great+Vibes&family=Cinzel:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --burg-deepest: #2A0A14;
+      --burg-deep:    #3C0F1C;
+      --burg-base:    #5C1A2E;
+      --burg-mid:     #7A2340;
+      --burg-light:   #9B3558;
+      --gold:         #C9A84C;
+      --gold-light:   #E8C96A;
+      --gold-bright:  #F5E098;
+      --gold-dark:    #8B6914;
+      --gold-dim:     #6B5020;
+      --parchment:    #F2E8D5;
+      --text-light:   #F0E6D3;
+      --text-muted:   #C4A882;
+      --text-dim:     #8A7055;
+      --sage:         #7D9B76;
+      --rose-no:      #c07070;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: var(--burg-deepest);
+      color: var(--text-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Velvet texture via layered radial gradients */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 15% 20%, rgba(122,35,64,0.45) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 85% 80%, rgba(92,26,46,0.40) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 50% 50%, rgba(201,168,76,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Subtle grain overlay for velvet feel */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    /* ══════════ NAVIGATION ══════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: linear-gradient(180deg, rgba(42,10,20,0.98) 0%, rgba(60,15,28,0.95) 100%);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      padding: 0 24px;
+      display: flex; align-items: center; justify-content: center;
+      height: 58px;
+      gap: 0;
+    }
+
+    /* decorative gold line under nav */
+    nav::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 50%; transform: translateX(-50%);
+      width: 60px; height: 3px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      border-radius: 2px;
+    }
+
+    nav a {
+      font-family: 'Cinzel', serif;
+      font-size: 9.5px; font-weight: 500;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--text-muted); text-decoration: none;
+      position: relative; padding: 0 18px; height: 58px;
+      display: flex; align-items: center;
+      transition: color 0.3s;
+      white-space: nowrap;
+    }
+    nav a::before {
+      content: '·';
+      position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+      color: rgba(201,168,76,0.3); font-size: 14px;
+    }
+    nav a:first-child::before { display: none; }
+    nav a::after {
+      content: '';
+      position: absolute; bottom: 0; left: 18px; right: 18px; height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      transform: scaleX(0); transition: transform 0.35s ease;
+    }
+    nav a:hover        { color: var(--gold-light); }
+    nav a:hover::after { transform: scaleX(1); }
+    nav a.active       { color: var(--gold); }
+    nav a.active::after{ transform: scaleX(1); }
+
+    /* ══════════ PAGE SYSTEM ══════════ */
+    .page { display: none; min-height: 100vh; padding-top: 58px; position: relative; z-index: 1; }
+    .page.active { display: block; }
+    #page-home { display: none; }
+    #page-home.active { display: flex; flex-direction: column; align-items: center; }
+
+    /* ══════════ HOME PAGE ══════════ */
+    #page-home {
+      padding-top: 58px; padding-bottom: 80px;
+      background:
+        linear-gradient(180deg,
+          var(--burg-deepest) 0%,
+          var(--burg-deep) 15%,
+          var(--burg-base) 45%,
+          var(--burg-mid) 75%,
+          var(--burg-deepest) 100%);
+    }
+
+    .home-inner {
+      display: flex; flex-direction: column; align-items: center;
+      width: 100%; max-width: 860px; padding: 56px 28px 0;
+    }
+
+    /* Top ornament */
+    .top-ornament {
+      display: flex; align-items: center; gap: 18px; margin-bottom: 22px;
+      opacity: 0; animation: riseIn 1s ease 0.15s forwards;
+    }
+    .orn-line {
+      height: 1px; width: 90px;
+      background: linear-gradient(to right, transparent, var(--gold-dim), var(--gold));
+    }
+    .orn-line.r { background: linear-gradient(to left, transparent, var(--gold-dim), var(--gold)); }
+    .orn-lozenge {
+      width: 8px; height: 8px; background: var(--gold);
+      transform: rotate(45deg);
+      box-shadow: 0 0 8px rgba(201,168,76,0.5);
+    }
+    .orn-dot {
+      width: 3px; height: 3px; background: var(--gold-dim);
+      transform: rotate(45deg);
+    }
+
+    /* Main title */
+    .wedding-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 36px; font-weight: 400;
+      background: linear-gradient(135deg,
+        var(--gold-dark) 0%, var(--gold) 20%,
+        var(--gold-light) 40%, var(--gold-bright) 50%,
+        var(--gold-light) 60%, var(--gold) 80%, var(--gold-dark) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      text-align: center; line-height: 1.15;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6));
+      opacity: 0; animation: riseIn 1.1s ease 0.35s forwards;
+    }
+
+    .tagline {
+      font-family: 'Cinzel', serif; font-size: 10px;
+      letter-spacing: 5px; text-transform: uppercase;
+      color: var(--gold-dim); margin-top: 12px;
+      opacity: 0; animation: riseIn 1s ease 0.55s forwards;
+    }
+
+    /* Thin gold rule */
+    .gold-rule {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      margin: 18px 0;
+      opacity: 0; animation: riseIn 1s ease 0.7s forwards;
+    }
+
+    /* Wedding image */
+    .img-frame {
+      position: relative; width: 100%; max-width: 360px;
+      opacity: 0; animation: riseIn 1.2s ease 0.85s forwards;
+    }
+    .img-frame::before {
+      content: '';
+      position: absolute; inset: -8px;
+      border: 1px solid rgba(201,168,76,0.35);
+      pointer-events: none; z-index: 2;
+    }
+    .img-frame::after {
+      content: '';
+      position: absolute; inset: -14px;
+      border: 1px solid rgba(201,168,76,0.15);
+      pointer-events: none; z-index: 2;
+    }
+    /* corner accents */
+    .img-frame .corner {
+      position: absolute; width: 20px; height: 20px; z-index: 3;
+    }
+    .img-frame .corner.tl { top: -18px; left: -18px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+    .img-frame .corner.tr { top: -18px; right: -18px; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+    .img-frame .corner.bl { bottom: -18px; left: -18px; border-bottom: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+    .img-frame .corner.br { bottom: -18px; right: -18px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+
+    .img-placeholder {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(155deg, var(--burg-mid) 0%, var(--burg-base) 40%, var(--burg-deep) 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    }
+    .img-placeholder svg { opacity: 0.55; }
+    .img-placeholder span {
+      font-family: 'Cinzel', serif; font-size: 9px;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--gold-dim);
+    }
+
+    .home-text {
+      margin-top: 52px; text-align: center;
+      opacity: 0; animation: riseIn 1s ease 1.1s forwards;
+    }
+    .home-text p {
+      font-size: 19px; font-style: italic; color: var(--parchment); line-height: 1.8;
+    }
+    .home-text .venue-line {
+      font-family: 'Cinzel', serif; font-size: 9px;
+      letter-spacing: 3.5px; text-transform: uppercase;
+      color: var(--gold); margin-top: 14px;
+    }
+
+    /* ══════════ SHARED INNER PAGES ══════════ */
+    #page-entourage, #page-timeline, #page-rsvp, #page-lodging, #page-tourism {
+      background:
+        linear-gradient(180deg,
+          var(--burg-deepest) 0%,
+          var(--burg-deep) 10%,
+          var(--burg-base) 40%,
+          var(--burg-mid) 70%,
+          var(--burg-deepest) 100%);
+    }
+
+    .inner-wrap { max-width: 900px; margin: 0 auto; padding: 60px 32px 90px; }
+
+    .page-eyebrow {
+      font-family: 'Cinzel', serif; font-size: 9px;
+      letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gold-dim); text-align: center; margin-bottom: 10px;
+    }
+    .page-heading {
+      font-family: 'Great Vibes', cursive; font-size: 54px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold), var(--gold-dark));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      text-align: center; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.4));
+      margin-bottom: 24px;
+    }
+    .page-divider {
+      display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 48px;
+    }
+    .pd-line { width: 120px; height: 1px; background: linear-gradient(to right, transparent, var(--gold)); }
+    .pd-line.r { background: linear-gradient(to left, transparent, var(--gold)); }
+    .pd-lozenge { width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
+
+    /* ══════════ ENTOURAGE ══════════ */
+    .ent-section { margin-bottom: 44px; }
+
+    .ent-section-head {
+      font-family: 'Cinzel', serif; font-size: 10px;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold-light); text-align: center;
+      margin-bottom: 20px; position: relative;
+    }
+    .ent-section-head::before,
+    .ent-section-head::after {
+      content: '—'; margin: 0 10px; color: var(--gold-dim);
+    }
+
+    /* Single-column cards */
+    .ent-list { display: flex; flex-direction: column; gap: 8px; }
+    .ent-card {
+      background: rgba(42,10,20,0.6);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 13px 28px;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      position: relative; transition: border-color 0.25s;
+    }
+    .ent-card:hover { border-color: rgba(201,168,76,0.4); }
+    .ent-card::before { content: '✦'; color: var(--gold-dark); font-size: 7px; flex-shrink: 0; }
+    .ent-card::after  { content: '✦'; color: var(--gold-dark); font-size: 7px; flex-shrink: 0; }
+    .ent-card .cn { font-size: 17px; color: var(--text-light); text-align: center; }
+    .ent-card .cn.blank { font-style: italic; color: rgba(201,168,76,0.25); }
+
+    /* Paired sponsors (2-col grid) */
+    .sponsor-pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sponsor-pair {
+      background: rgba(42,10,20,0.6);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 14px 20px; text-align: center;
+    }
+    .sponsor-pair .sp-name { font-size: 16px; color: var(--text-light); line-height: 1.4; }
+    .sponsor-pair .sp-name.blank { font-style: italic; color: rgba(201,168,76,0.25); }
+
+    /* Multi-column roles */
+    .ent-cols { display: grid; gap: 16px; }
+    .ent-cols.c3 { grid-template-columns: repeat(3, 1fr); }
+    .ent-cols.c2 { grid-template-columns: repeat(2, 1fr); }
+
+    .ent-col {
+      background: rgba(42,10,20,0.6);
+      border: 1px solid rgba(201,168,76,0.22);
+      padding: 22px 20px; text-align: center;
+      position: relative;
+    }
+    .ent-col::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .ent-col-title {
+      font-family: 'Cinzel', serif; font-size: 8.5px;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px;
+    }
+    .ent-col .col-name {
+      font-size: 16px; color: var(--text-light);
+      padding: 9px 0; border-bottom: 1px solid rgba(201,168,76,0.1);
+      line-height: 1.4;
+    }
+    .ent-col .col-name:last-child { border-bottom: none; }
+    .ent-col .col-name.blank { font-style: italic; color: rgba(201,168,76,0.25); }
+
+    /* Bearer layout: 3-col grid, coin bearer col has flower girls beneath */
+    .bearer-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start;
+    }
+    .bearer-stack { display: flex; flex-direction: column; gap: 16px; }
+
+    /* ══════════ TIMELINE ══════════ */
+    .timeline { position: relative; padding-left: 40px; }
+    .timeline::before {
+      content: '';
+      position: absolute; top: 0; bottom: 0; left: 12px; width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold) 10%, var(--gold) 90%, transparent);
+    }
+    .tl-item {
+      position: relative; margin-bottom: 36px;
+    }
+    .tl-item::before {
+      content: '✦';
+      position: absolute; left: -34px; top: 2px;
+      font-size: 10px; color: var(--gold);
+    }
+    .tl-time {
+      font-family: 'Cinzel', serif; font-size: 9px;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--gold-dim); margin-bottom: 4px;
+    }
+    .tl-title {
+      font-size: 20px; font-weight: 600; color: var(--gold-light); margin-bottom: 4px;
+    }
+    .tl-desc { font-size: 16px; font-style: italic; color: var(--text-muted); line-height: 1.6; }
+
+    /* ══════════ INFO BLOCKS (Lodging/Tourism/Details) ══════════ */
+    .info-block {
+      background: rgba(42,10,20,0.6);
+      border: 1px solid rgba(201,168,76,0.22);
+      padding: 30px 34px; margin-bottom: 22px;
+      position: relative;
+    }
+    .info-block::before {
+      content: '';
+      position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+      background: linear-gradient(to bottom, var(--gold-light), var(--gold-dark));
+    }
+    .info-block h3 {
+      font-family: 'Cinzel', serif; font-size: 9.5px;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .info-block p {
+      font-size: 17px; line-height: 1.85; color: var(--text-light); font-style: italic;
+    }
+    .info-block p strong { font-style: normal; font-weight: 600; color: var(--gold-light); }
+
+    /* ══════════ RSVP ══════════ */
+    .rsvp-wrap { max-width: 560px; margin: 0 auto; padding: 60px 32px 90px; }
+
+    .rsvp-form {
+      background: rgba(42,10,20,0.75);
+      border: 1px solid rgba(201,168,76,0.28);
+      padding: 48px 44px; position: relative;
+      box-shadow: 0 10px 60px rgba(0,0,0,0.5);
+    }
+    .rsvp-form::before {
+      content: '';
+      position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px;
+      border: 1px solid rgba(201,168,76,0.1); pointer-events: none;
+    }
+
+    .f-group { margin-bottom: 30px; }
+    .f-label {
+      font-family: 'Cinzel', serif; font-size: 9px;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--gold); display: block; margin-bottom: 10px;
+    }
+    .f-input {
+      width: 100%; border: none;
+      border-bottom: 1px solid rgba(201,168,76,0.38);
+      background: transparent; padding: 10px 0;
+      font-family: 'Cormorant Garamond', serif; font-size: 18px;
+      color: var(--text-light); outline: none; transition: border-color 0.3s;
+    }
+    .f-input:focus { border-bottom-color: var(--gold-light); }
+    .f-input::placeholder { color: rgba(201,168,76,0.3); font-style: italic; }
+
+    .attend-q {
+      font-family: 'Cormorant Garamond', serif; font-size: 19px;
+      font-style: italic; color: var(--parchment); margin-bottom: 16px;
+    }
+    .radio-row { display: flex; gap: 28px; }
+    .r-opt { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .r-opt input { display: none; }
+    .r-box {
+      width: 20px; height: 20px; border: 1px solid rgba(201,168,76,0.45);
+      position: relative; flex-shrink: 0; transition: border-color 0.2s;
+    }
+    .r-box::after {
+      content: ''; position: absolute; inset: 4px;
+      background: var(--gold); opacity: 0; transition: opacity 0.2s;
+    }
+    .r-opt input:checked + .r-box { border-color: var(--gold-light); }
+    .r-opt input:checked + .r-box::after { opacity: 1; }
+    .r-text { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--text-light); }
+
+    .f-textarea {
+      width: 100%;
+      border: 1px solid rgba(201,168,76,0.28);
+      background: rgba(42,10,20,0.5);
+      padding: 14px 16px;
+      font-family: 'Cormorant Garamond', serif; font-size: 17px;
+      color: var(--text-light); outline: none;
+      resize: vertical; min-height: 100px;
+      transition: border-color 0.3s;
+    }
+    .f-textarea:focus { border-color: var(--gold-light); }
+    .f-textarea::placeholder { color: rgba(201,168,76,0.3); font-style: italic; }
+
+    .btn-submit {
+      width: 100%; padding: 16px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold), var(--gold-dark));
+      background-size: 250%;
+      font-family: 'Cinzel', serif; font-size: 10px;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--burg-deepest); font-weight: 600;
+      transition: background-position 0.5s, transform 0.15s, box-shadow 0.3s;
+      margin-top: 10px;
+    }
+    .btn-submit:hover {
+      background-position: right; transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(201,168,76,0.3);
+    }
+    .btn-submit:active { transform: translateY(0); }
+
+    .success-msg {
+      display: none; text-align: center; padding: 36px 24px;
+      background: rgba(42,10,20,0.7); border: 1px solid rgba(201,168,76,0.25);
+    }
+    .success-msg .s-icon { font-size: 32px; color: var(--gold); margin-bottom: 12px; }
+    .success-msg h3 {
+      font-family: 'Great Vibes', cursive; font-size: 42px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold), var(--gold-dark));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 8px;
+    }
+    .success-msg p { font-size: 16px; font-style: italic; color: var(--parchment); }
+
+    .guest-panel {
+      margin-top: 44px;
+      background: rgba(42,10,20,0.65); border: 1px solid rgba(201,168,76,0.2); padding: 30px 34px;
+    }
+    .guest-panel h3 {
+      font-family: 'Cinzel', serif; font-size: 9px;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px;
+    }
+    .guest-empty { font-style: italic; color: rgba(201,168,76,0.35); font-size: 15px; }
+    .g-entry {
+      padding: 13px 0; border-bottom: 1px solid rgba(201,168,76,0.12);
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+    .g-entry:last-child { border-bottom: none; }
+    .g-badge {
+      width: 32px; height: 32px; border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Great Vibes', cursive; font-size: 17px; color: var(--gold); flex-shrink: 0;
+    }
+    .g-info { flex: 1; }
+    .g-name { font-size: 17px; font-weight: 600; color: var(--text-light); }
+    .g-attend { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 1.5px; margin-top: 2px; }
+    .g-attend.yes { color: var(--sage); }
+    .g-attend.no  { color: var(--rose-no); }
+    .g-diet { font-size: 14px; font-style: italic; color: var(--text-muted); margin-top: 3px; }
+
+    /* ══════════ ANIMATIONS ══════════ */
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ══════════ RESPONSIVE ══════════ */
+    @media (max-width: 720px) {
+      nav { gap: 0; overflow-x: auto; justify-content: flex-start; padding: 0 12px; }
+      nav a { padding: 0 12px; font-size: 8.5px; }
+      .wedding-title { font-size: 32px; }
+      .page-heading { font-size: 42px; }
+      .ent-cols.c3 { grid-template-columns: 1fr; }
+      .ent-cols.c2 { grid-template-columns: 1fr; }
+      .sponsor-pairs { grid-template-columns: 1fr; }
+      .bearer-grid { grid-template-columns: 1fr; }
+      .rsvp-form { padding: 32px 22px; }
+      .inner-wrap { padding: 48px 20px 70px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════ NAV ══════════ -->
+  <nav>
+    <a href="#" class="active" data-page="home">Details</a>
+    <a href="#" data-page="entourage">Entourage</a>
+    <a href="#" data-page="timeline">Timeline</a>
+    <a href="#" data-page="rsvp">RSVP</a>
+    <a href="#" data-page="lodging">Lodging</a>
+    <a href="#" data-page="tourism">Tourism</a>
+  </nav>
+
+  <!-- ══════════ HOME / DETAILS ══════════ -->
+  <div id="page-home" class="page active">
+    <div class="home-inner">
+
+      <div class="top-ornament">
+        <div class="orn-line"></div>
+        <div class="orn-dot"></div>
+        <div class="orn-lozenge"></div>
+        <div class="orn-dot"></div>
+        <div class="orn-line r"></div>
+      </div>
+
+      <h1 class="wedding-title">Benedito-Bazaar Nuptial</h1>
+      <p class="tagline">A Celebration of Love &amp; Union</p>
+      <div class="gold-rule"></div>
+
+      <div class="img-frame">
+        <div class="corner tl"></div><div class="corner tr"></div>
+        <div class="corner bl"></div><div class="corner br"></div>
+        <div class="img-placeholder">
+          <svg width="56" height="56" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30 8C30 8 13 19 13 33C13 41 20 47 30 47C40 47 47 41 47 33C47 19 30 8 30 8Z" stroke="#C9A84C" stroke-width="1.2" fill="none"/>
+            <path d="M30 47V54M24 54H36" stroke="#C9A84C" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="30" cy="30" r="5" fill="#E8C96A" opacity="0.55"/>
+            <path d="M20 30 Q25 22 30 30 Q35 38 40 30" stroke="#C9A84C" stroke-width="0.8" fill="none" opacity="0.5"/>
+          </svg>
+          <span>Wedding Photo</span>
+        </div>
+      </div>
+
+      <div class="home-text">
+        <p>Together with their families,<br>
+        <em>the Benedito &amp; Bazaar families</em><br>
+        joyfully invite you to witness the union of<br>
+        their beloved children.</p>
+        <p class="venue-line">The Grand Ballroom &nbsp;·&nbsp; TBA &nbsp;·&nbsp; 2025</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════ ENTOURAGE ══════════ -->
+  <div id="page-entourage" class="page">
+    <div class="inner-wrap">
+      <div class="page-eyebrow">The Wedding Party</div>
+      <div class="page-heading">Entourage</div>
+      <div class="page-divider">
+        <div class="pd-line"></div><div class="pd-lozenge"></div><div class="pd-line r"></div>
+      </div>
+
+      <!-- Parents of the Groom -->
+      <div class="ent-section">
+        <div class="ent-section-head">Parents of the Groom</div>
+        <div class="ent-list">
+          <div class="ent-card"><span class="cn">Aline R. Azad</span></div>
+        </div>
+      </div>
+
+      <!-- Parents of the Bride -->
+      <div class="ent-section">
+        <div class="ent-section-head">Parents of the Bride</div>
+        <div class="ent-list">
+          <div class="ent-card"><span class="cn">Engr. Esperidion Benedito</span></div>
+          <div class="ent-card"><span class="cn">Mrs. Teresita Benedito</span></div>
+        </div>
+      </div>
+
+      <!-- Principal Sponsors -->
+      <div class="ent-section">
+        <div class="ent-section-head">Principal Sponsors</div>
+        <div class="sponsor-pairs">
+          <div class="sponsor-pair"><p class="sp-name">Engr. Edilberto Esteban</p></div>
+          <div class="sponsor-pair"><p class="sp-name">Mrs. Ma. Luz Esteban-Bruan</p></div>
+
+          <div class="sponsor-pair"><p class="sp-name">Dr. Rocky Dizon</p></div>
+          <div class="sponsor-pair"><p class="sp-name">Dr. Marjorie Rose Bravo</p></div>
+
+          <div class="sponsor-pair"><p class="sp-name">Dr. Raymond Bayaua</p></div>
+          <div class="sponsor-pair"><p class="sp-name">Dr. Ginny Pelobello-De Leon</p></div>
+
+          <div class="sponsor-pair"><p class="sp-name">Dr. Khristian Ojeda</p></div>
+          <div class="sponsor-pair"><p class="sp-name">Atty. Anicia Marquez</p></div>
+
+          <div class="sponsor-pair"><p class="sp-name">Dr. Erwin Culangen</p></div>
+          <div class="sponsor-pair"><p class="sp-name">Dr. Grace Lagarejos</p></div>
+
+          <div class="sponsor-pair"><p class="sp-name">Dr. Carmela Javier</p></div>
+          <div class="sponsor-pair"><p class="sp-name">Dr. Emily Orocay</p></div>
+        </div>
+      </div>
+
+      <!-- Best Man · Maid of Honor · Man of Honor -->
+      <div class="ent-section">
+        <div class="ent-section-head">Best Man &amp; Honors</div>
+        <div class="ent-cols c3">
+          <div class="ent-col">
+            <div class="ent-col-title">Best Man</div>
+            <div class="col-name">Jacob Mathias Garcia</div>
+          </div>
+          <div class="ent-col">
+            <div class="ent-col-title">Maid of Honor</div>
+            <div class="col-name">Dr. Anne Celine Marquez</div>
+          </div>
+          <div class="ent-col">
+            <div class="ent-col-title">Man of Honor</div>
+            <div class="col-name">Dr. Chino Rellores</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Groomsmen & Bridesmaids -->
+      <div class="ent-section">
+        <div class="ent-section-head">Groomsmen &amp; Bridesmaids</div>
+        <div class="ent-cols c2">
+          <div class="ent-col">
+            <div class="ent-col-title">Groomsmen</div>
+            <div class="col-name blank">To Be Announced</div>
+            <div class="col-name blank">To Be Announced</div>
+            <div class="col-name blank">To Be Announced</div>
+            <div class="col-name blank">To Be Announced</div>
+            <div class="col-name blank">To Be Announced</div>
+            <div class="col-name blank">To Be Announced</div>
+            <div class="col-name blank">To Be Announced</div>
+          </div>
+          <div class="ent-col">
+            <div class="ent-col-title">Bridesmaids</div>
+            <div class="col-name blank">To Be Announced</div>
+            <div class="col-name blank">To Be Announced</div>
+            <div class="col-name blank">To Be Announced</div>
+            <div class="col-name blank">To Be Announced</div>
+            <div class="col-name blank">To Be Announced</div>
+            <div class="col-name blank">To Be Announced</div>
+            <div class="col-name blank">To Be Announced</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary Sponsors -->
+      <div class="ent-section">
+        <div class="ent-section-head">Secondary Sponsors</div>
+        <div class="ent-list">
+          <div class="ent-card"><span class="cn blank">To Be Announced</span></div>
+          <div class="ent-card"><span class="cn blank">To Be Announced</span></div>
+          <div class="ent-card"><span class="cn blank">To Be Announced</span></div>
+        </div>
+      </div>
+
+      <!-- Bearers & Flower Girls -->
+      <div class="ent-section">
+        <div class="ent-section-head">Bearers &amp; Flower Girls</div>
+        <div class="bearer-grid">
+
+          <!-- Ring Bearer -->
+          <div class="ent-col">
+            <div class="ent-col-title">Ring Bearer</div>
+            <div class="col-name blank">To Be Announced</div>
+          </div>
+
+          <!-- Coin Bearer + Flower Girls stacked -->
+          <div class="bearer-stack">
+            <div class="ent-col">
+              <div class="ent-col-title">Coin Bearer</div>
+              <div class="col-name blank">To Be Announced</div>
+            </div>
+            <div class="ent-col">
+              <div class="ent-col-title">Flower Girls</div>
+              <div class="col-name blank">To Be Announced</div>
+              <div class="col-name blank">To Be Announced</div>
+              <div class="col-name blank">To Be Announced</div>
+            </div>
+          </div>
+
+          <!-- Bible Bearer -->
+          <div class="ent-col">
+            <div class="ent-col-title">Bible Bearer</div>
+            <div class="col-name blank">To Be Announced</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════ TIMELINE ══════════ -->
+  <div id="page-timeline" class="page">
+    <div class="inner-wrap">
+      <div class="page-eyebrow">Program of Events</div>
+      <div class="page-heading">Timeline</div>
+      <div class="page-divider">
+        <div class="pd-line"></div><div class="pd-lozenge"></div><div class="pd-line r"></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time">2:00 PM</div>
+          <div class="tl-title">Guest Arrival &amp; Seating</div>
+          <div class="tl-desc">Guests are welcomed and guided to their seats. Soft music fills the venue as we await the ceremony's commencement.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">3:00 PM</div>
+          <div class="tl-title">Wedding Ceremony</div>
+          <div class="tl-desc">The sacred ceremony begins with the procession of the entourage, followed by the exchange of vows and rings.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">4:30 PM</div>
+          <div class="tl-title">Cocktail Hour</div>
+          <div class="tl-desc">Guests are invited to mingle over curated cocktails and canapés while the newlyweds take photographs.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">6:00 PM</div>
+          <div class="tl-title">Wedding Reception</div>
+          <div class="tl-desc">Doors open to the grand reception hall. Enjoy a sumptuous dinner, heartfelt toasts, and an evening of dancing and celebration.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11:00 PM</div>
+          <div class="tl-title">Send-Off &amp; Farewell</div>
+          <div class="tl-desc">Bid the couple farewell as they begin their journey together. Safe travels and thank you for celebrating with us.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ RSVP ══════════ -->
+  <div id="page-rsvp" class="page">
+    <div class="rsvp-wrap">
+      <div class="page-eyebrow">Kindly Reply</div>
+      <div class="page-heading">RSVP</div>
+      <div class="page-divider">
+        <div class="pd-line"></div><div class="pd-lozenge"></div><div class="pd-line r"></div>
+      </div>
+
+      <div class="rsvp-form" id="rsvpForm">
+        <div class="f-group">
+          <label class="f-label" for="guestName">Your Full Name</label>
+          <input class="f-input" id="guestName" type="text" placeholder="Enter your name" autocomplete="off"/>
+        </div>
+        <div class="f-group">
+          <p class="attend-q">Will you be able to attend?</p>
+          <div class="radio-row">
+            <label class="r-opt">
+              <input type="radio" name="attendance" value="yes"/>
+              <div class="r-box"></div>
+              <span class="r-text">Yes, joyfully!</span>
+            </label>
+            <label class="r-opt">
+              <input type="radio" name="attendance" value="no"/>
+              <div class="r-box"></div>
+              <span class="r-text">Regretfully, no</span>
+            </label>
+          </div>
+        </div>
+        <div class="f-group">
+          <label class="f-label" for="dietary">Dietary Restrictions</label>
+          <textarea class="f-textarea" id="dietary" placeholder="Please note any dietary restrictions or allergies…"></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitRSVP()">Submit RSVP</button>
+      </div>
+
+      <div class="success-msg" id="successMsg">
+        <div class="s-icon">✦</div>
+        <h3>Thank You!</h3>
+        <p id="successText">We've received your RSVP.</p>
+        <button class="btn-submit" style="margin-top:24px;max-width:200px;margin:24px auto 0;display:block" onclick="resetRSVP()">Submit Another</button>
+      </div>
+
+      <div class="guest-panel">
+        <h3>Guest List</h3>
+        <div id="guestlistBody"><p class="guest-empty">No responses yet.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ LODGING ══════════ -->
+  <div id="page-lodging" class="page">
+    <div class="inner-wrap">
+      <div class="page-eyebrow">Where to Stay</div>
+      <div class="page-heading">Lodging</div>
+      <div class="page-divider">
+        <div class="pd-line"></div><div class="pd-lozenge"></div><div class="pd-line r"></div>
+      </div>
+      <div class="info-block">
+        <h3>Preferred Hotel · Room Block</h3>
+        <p><strong>The Grand Manor Hotel</strong><br>
+        Address to be confirmed<br><br>
+        A room block has been reserved for wedding guests. Please mention <em>Benedito-Bazaar Wedding</em> when booking to receive the preferred rate. The block is available the evening before through the morning after the wedding.<br><br>
+        For reservations, contact the couple for hotel details.</p>
+      </div>
+      <div class="info-block">
+        <h3>Nearby Alternatives</h3>
+        <p>Several hotels and accommodations are located within a short distance of the venue. Details will be provided closer to the wedding date. We recommend booking early to secure your preferred accommodation.</p>
+      </div>
+      <div class="info-block">
+        <h3>Transportation</h3>
+        <p>Shuttle service will be arranged between the preferred hotel and the venue for the convenience of our guests. Departure and return times will be shared with confirmed attendees.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ TOURISM ══════════ -->
+  <div id="page-tourism" class="page">
+    <div class="inner-wrap">
+      <div class="page-eyebrow">Explore &amp; Discover</div>
+      <div class="page-heading">Tourism</div>
+      <div class="page-divider">
+        <div class="pd-line"></div><div class="pd-lozenge"></div><div class="pd-line r"></div>
+      </div>
+      <div class="info-block">
+        <h3>Local Attractions</h3>
+        <p>The wedding venue is surrounded by beautiful local destinations. We encourage our guests to take some time to explore the area before or after the celebration. Recommendations will be updated as the date approaches.</p>
+      </div>
+      <div class="info-block">
+        <h3>Dining &amp; Cuisine</h3>
+        <p>The region boasts a vibrant culinary scene with a range of dining options — from local Filipino cuisine to international favorites. Ask the couple for their personal restaurant recommendations.</p>
+      </div>
+      <div class="info-block">
+        <h3>Day Trips &amp; Sightseeing</h3>
+        <p>For guests with extra time, several scenic day trips and cultural landmarks are accessible within the area. A curated list of recommended spots will be provided to confirmed guests.</p>
+      </div>
+      <div class="info-block">
+        <h3>Getting Around</h3>
+        <p>Transportation options including ride-hailing services, taxis, and rental vehicles are available. The couple will provide detailed travel guidance to guests in their official invitation packets.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ JAVASCRIPT ══════════ -->
+  <script>
+    // Navigation
+    const navLinks = document.querySelectorAll('nav a');
+    const pages    = document.querySelectorAll('.page');
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = link.dataset.page;
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        pages.forEach(p => p.classList.remove('active'));
+        document.getElementById('page-' + target).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Guest List
+    let guestList = JSON.parse(localStorage.getItem('bbWeddingGuests') || '[]');
+    function saveGuests() { localStorage.setItem('bbWeddingGuests', JSON.stringify(guestList)); }
+
+    function renderGuests() {
+      const body = document.getElementById('guestlistBody');
+      if (!guestList.length) { body.innerHTML = '<p class="guest-empty">No responses yet.</p>'; return; }
+      body.innerHTML = guestList.map(g => `
+        <div class="g-entry">
+          <div class="g-badge">${esc(g.name).charAt(0)}</div>
+          <div class="g-info">
+            <div class="g-name">${esc(g.name)}</div>
+            <div class="g-attend ${g.attending}">${g.attending === 'yes' ? '✦ Attending' : '✕ Not Attending'}</div>
+            ${g.diet ? `<div class="g-diet">Dietary: ${esc(g.diet)}</div>` : ''}
+          </div>
+        </div>`).join('');
+    }
+
+    function esc(s) {
+      return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function submitRSVP() {
+      const name = document.getElementById('guestName').value.trim();
+      const att  = document.querySelector('input[name="attendance"]:checked');
+      const diet = document.getElementById('dietary').value.trim();
+      if (!name) { alert('Please enter your name.'); return; }
+      if (!att)  { alert('Please indicate whether you will attend.'); return; }
+      guestList.push({ name, attending: att.value, diet });
+      saveGuests(); renderGuests();
+      document.getElementById('rsvpForm').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+      document.getElementById('successText').textContent =
+        att.value === 'yes'
+          ? `We've received your RSVP, ${name}. We can't wait to celebrate with you!`
+          : `We've received your RSVP, ${name}. You'll be missed, but thank you for letting us know.`;
+    }
+
+    function resetRSVP() {
+      document.getElementById('guestName').value = '';
+      document.querySelectorAll('input[name="attendance"]').forEach(r => r.checked = false);
+      document.getElementById('dietary').value = '';
+      document.getElementById('rsvpForm').style.display = 'block';
+      document.getElementById('successMsg').style.display = 'none';
+    }
+
+    renderGuests();
+  </script>
+</body>
+</html>
