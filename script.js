@@ -1,9 +1,8 @@
-/* ══════════════════════════════════════════
-   Benedito-Bazaar Nuptial — JavaScript
-   script.js
-   ══════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════
+   Benedito-Bazaar Nuptial  ·  script.js
+   ═══════════════════════════════════════════════════ */
 
-/* ── Navigation ── */
+/* ── Navigation ─────────────────────────────────── */
 const navLinks = document.querySelectorAll('nav a');
 const pages    = document.querySelectorAll('.page');
 
@@ -22,7 +21,7 @@ navLinks.forEach(link => {
   });
 });
 
-/* ── Guest List (stored in localStorage) ── */
+/* ── Guest List ──────────────────────────────────── */
 let guestList = JSON.parse(localStorage.getItem('bbWeddingGuests') || '[]');
 
 function saveGuests() {
@@ -49,14 +48,10 @@ function renderGuests() {
 }
 
 function esc(s) {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-/* ── RSVP Submit ── */
+/* ── RSVP Submit ─────────────────────────────────── */
 function submitRSVP() {
   const name = document.getElementById('guestName').value.trim();
   const att  = document.querySelector('input[name="attendance"]:checked');
@@ -77,7 +72,7 @@ function submitRSVP() {
       : `We've received your RSVP, ${name}. You'll be missed, but thank you for letting us know.`;
 }
 
-/* ── RSVP Reset (submit another) ── */
+/* ── RSVP Reset ──────────────────────────────────── */
 function resetRSVP() {
   document.getElementById('guestName').value = '';
   document.querySelectorAll('input[name="attendance"]').forEach(r => r.checked = false);
@@ -86,5 +81,5 @@ function resetRSVP() {
   document.getElementById('successMsg').style.display = 'none';
 }
 
-/* ── Init ── */
+/* ── Init ────────────────────────────────────────── */
 renderGuests();
