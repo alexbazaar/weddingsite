@@ -437,3 +437,36 @@ nav a.active::after{ transform: scaleX(1); }
   .rsvp-form { padding: 32px 20px; }
   .inner-wrap { padding: 44px 18px 70px; }
 }
+
+/* ══ LODGING MEDIA BLOCKS ══════════════════════════ */
+.lodge-media-block { padding-bottom: 24px; }
+
+.lodge-img-wrap {
+  margin: 18px 0 16px;
+  border: 1px solid rgba(201,168,76,0.3);
+  overflow: hidden;
+  line-height: 0;
+}
+.lodge-img {
+  width: 100%; display: block;
+  max-height: 380px; object-fit: cover;
+  transition: transform 4s ease;
+}
+.lodge-img-wrap:hover .lodge-img { transform: scale(1.02); }
+
+.lodge-link-line {
+  font-size: 16px !important; font-style: normal !important;
+  color: var(--text-muted) !important; margin-top: 10px;
+}
+.lodge-link {
+  color: var(--gold-light);
+  text-decoration: none;
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(201,168,76,0.35);
+  padding-bottom: 1px;
+  transition: color 0.25s, border-color 0.25s;
+}
+.lodge-link:hover { color: var(--gold-bright); border-color: var(--gold); }
