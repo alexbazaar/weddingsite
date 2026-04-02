@@ -525,3 +525,38 @@ nav a.active::after{ transform: scaleX(1); }
 @media (max-width: 720px) {
   .reel-row { grid-template-columns: 1fr; }
 }
+
+/* ══ USEFUL APPS LIST (Lodging page) ══════════════ */
+.app-list {
+  display: flex; flex-direction: column; gap: 18px;
+  margin-top: 16px;
+}
+.app-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 14px 16px;
+  background: rgba(201,168,76,0.05);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 2px;
+  transition: border-color 0.25s;
+}
+.app-item:hover { border-color: rgba(201,168,76,0.35); }
+.app-icon {
+  width: 52px; height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(201,168,76,0.2);
+}
+.app-icon-green { background: #2e7d32; }
+.app-info {
+  display: flex; flex-direction: column; gap: 4px; justify-content: center;
+}
+.app-name {
+  font-family: 'Cinzel', serif;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold-light); font-weight: 600;
+}
+.app-desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; font-style: italic; color: var(--text-light); line-height: 1.5;
+}
