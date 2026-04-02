@@ -470,3 +470,58 @@ nav a.active::after{ transform: scaleX(1); }
   transition: color 0.25s, border-color 0.25s;
 }
 .lodge-link:hover { color: var(--gold-bright); border-color: var(--gold); }
+
+/* ══ VENUE LINE (Details page) ═════════════════════ */
+.venue-line {
+  font-family: 'Cinzel', serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.5px !important;
+  color: var(--gold-light) !important;
+  margin-top: 16px;
+  line-height: 1.6 !important;
+}
+.venue-line strong {
+  color: var(--gold-bright) !important;
+  font-size: 15px;
+}
+
+/* ══ TBA BLOCK (Timeline page) ═════════════════════ */
+.tba-block {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 60px 20px; text-align: center;
+  background: rgba(42,10,20,0.55);
+  border: 1px solid rgba(201,168,76,0.2);
+}
+.tba-icon { font-size: 28px; color: var(--gold); margin-bottom: 18px; }
+.tba-text {
+  font-family: 'Great Vibes', cursive; font-size: 36px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold), var(--gold-dark));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+/* ══ LODGE ICON ════════════════════════════════════ */
+.lodge-icon { margin-right: 6px; font-style: normal; }
+
+/* ══ INSTAGRAM REEL ROW (Tourism page) ════════════ */
+.reel-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+  align-items: start;
+}
+.reel-wrap {
+  overflow: hidden;
+  border: 1px solid rgba(201,168,76,0.2);
+  background: rgba(42,10,20,0.6);
+  min-height: 200px;
+}
+.reel-wrap .instagram-media {
+  margin: 0 !important;
+  min-width: 0 !important;
+}
+
+@media (max-width: 720px) {
+  .reel-row { grid-template-columns: 1fr; }
+}
