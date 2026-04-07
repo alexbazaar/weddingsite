@@ -777,3 +777,27 @@ nav a.active::after{ transform: scaleX(1); }
   .evt-time { font-size: 16px; }
   .evt-connector { margin-top: 65px; min-width: 10px; }
 }
+
+/* ══ DETAILS PAGE — consistent h3 size with Lodging/Tourism ══ */
+#page-details .info-block h3 {
+  font-size: 16px; letter-spacing: 1.5px;
+}
+
+/* ══ VENUE LINE — non-italic, bold, centered ═══════ */
+.venue-line {
+  font-family: 'Cinzel', serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  color: var(--parchment) !important;
+  text-align: center;
+  line-height: 1.7 !important;
+  margin-top: 6px;
+}
+.venue-label {
+  font-family: 'Cinzel', serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold-light); margin-top: 22px;
+  text-align: center; font-style: normal;
+}
