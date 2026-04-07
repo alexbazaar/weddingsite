@@ -693,3 +693,87 @@ nav a.active::after{ transform: scaleX(1); }
   font-family: 'Cormorant Garamond', serif; font-size: 17px;
   font-style: italic; color: var(--text-light); line-height: 1.5;
 }
+
+/* ══ EVENT TIMELINE (Details page) ═════════════════ */
+.evt-timeline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin: 28px 0 20px;
+  gap: 0;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.evt-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 90px;
+  flex-shrink: 0;
+}
+
+.evt-icon {
+  width: 56px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  filter: drop-shadow(0 0 6px rgba(201,168,76,0.3));
+}
+.evt-icon svg { width: 100%; height: 100%; }
+
+.evt-dot {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(201,168,76,0.6);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.evt-connector {
+  height: 3px;
+  flex: 1;
+  min-width: 20px;
+  background: linear-gradient(to right, var(--gold-dark), var(--gold), var(--gold-dark));
+  margin-top: 83px; /* aligns with dot row */
+  opacity: 0.6;
+}
+
+.evt-label {
+  font-family: 'Cinzel', serif;
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold-light); text-align: center;
+}
+
+.evt-time {
+  font-family: 'Great Vibes', cursive; font-size: 20px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  text-align: center;
+}
+
+/* Assembly note below timeline */
+.assembly-note {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 18px;
+  background: rgba(201,168,76,0.07);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-left: 3px solid var(--gold);
+  margin-top: 8px;
+}
+.assembly-icon { font-size: 16px; flex-shrink: 0; }
+.assembly-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; font-style: italic; color: var(--text-light);
+}
+.assembly-text strong { font-style: normal; color: var(--gold-light); }
+
+@media (max-width: 600px) {
+  .evt-timeline { justify-content: flex-start; }
+  .evt-item { min-width: 70px; }
+  .evt-icon { width: 44px; height: 40px; }
+  .evt-label { font-size: 7.5px; letter-spacing: 1px; }
+  .evt-time { font-size: 16px; }
+  .evt-connector { margin-top: 65px; min-width: 10px; }
+}
