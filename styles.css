@@ -952,3 +952,25 @@ nav a.active::after{ transform: scaleX(1); }
 @media (max-width: 460px) {
   .tour-grid { grid-template-columns: 1fr; }
 }
+
+/* ══ SECONDARY SPONSOR SUBLABELS ═══════════════════ */
+.sponsor-sublabel {
+  font-family: 'Cinzel', serif;
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); text-align: center;
+  margin: 14px 0 8px;
+  position: relative;
+}
+.sponsor-sublabel::before,
+.sponsor-sublabel::after {
+  content: '—'; margin: 0 8px; color: var(--gold-dim);
+}
+
+/* ══ CENTER h3 TITLES on Details, Lodging, Tourism ═ */
+#page-details .info-block h3,
+#page-lodging .info-block h3,
+#page-tourism .info-block h3 {
+  text-align: center;
+  font-size: 16px;
+  letter-spacing: 1.5px;
+}
