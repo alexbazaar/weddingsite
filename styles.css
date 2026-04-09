@@ -132,7 +132,7 @@ nav a.active::after{ transform: scaleX(1); }
 /* Title */
 .wedding-title {
   font-family: 'Great Vibes', cursive;
-  font-size: 36px; font-weight: 400; text-align: center; line-height: 1.15;
+  font-size: 44px; font-weight: 400; text-align: center; line-height: 1.15;
   background: linear-gradient(135deg,
     var(--gold-dark) 0%, var(--gold) 20%, var(--gold-light) 40%,
     var(--gold-bright) 50%, var(--gold-light) 60%, var(--gold) 80%, var(--gold-dark) 100%);
@@ -142,7 +142,7 @@ nav a.active::after{ transform: scaleX(1); }
 }
 
 .tagline {
-  font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+  font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 5px; text-transform: uppercase;
   color: var(--gold-dim); margin-top: 12px;
   opacity: 0; animation: riseIn 1s ease 0.55s forwards;
 }
@@ -580,7 +580,7 @@ nav a.active::after{ transform: scaleX(1); }
 
 /* ══ TAGLINE (brighter) ════════════════════════════ */
 .tagline {
-  font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+  font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 5px; text-transform: uppercase;
   color: var(--gold-light) !important;
   margin-top: 12px;
   opacity: 0; animation: riseIn 1s ease 0.55s forwards;
