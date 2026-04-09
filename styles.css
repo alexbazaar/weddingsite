@@ -801,3 +801,84 @@ nav a.active::after{ transform: scaleX(1); }
   color: var(--gold-light); margin-top: 22px;
   text-align: center; font-style: normal;
 }
+
+/* ══ DRESSCODE LAYOUT (text + photos side by side) ═ */
+.dresscode-layout {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.dresscode-layout .dresscode-list {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* ══ DRESSCODE PHOTO FRAMES ════════════════════════ */
+.dresscode-frames {
+  display: flex;
+  gap: 20px;
+  flex-shrink: 0;
+  justify-content: center;
+}
+
+.gold-frame {
+  position: relative;
+  width: 160px;
+  flex-shrink: 0;
+}
+
+/* Outer ornamental border */
+.gold-frame::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgba(201,168,76,0.5);
+  pointer-events: none;
+  z-index: 2;
+}
+/* Inner border */
+.gold-frame::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 2px solid var(--gold);
+  pointer-events: none;
+  z-index: 2;
+  box-shadow:
+    inset 0 0 12px rgba(201,168,76,0.15),
+    0 0 16px rgba(201,168,76,0.2);
+}
+
+/* Gold corner accents */
+.gold-frame-corner {
+  position: absolute;
+  width: 16px; height: 16px;
+  z-index: 3;
+}
+.gold-frame-corner.tl { top: -12px; left: -12px; border-top: 2.5px solid var(--gold-light); border-left: 2.5px solid var(--gold-light); }
+.gold-frame-corner.tr { top: -12px; right: -12px; border-top: 2.5px solid var(--gold-light); border-right: 2.5px solid var(--gold-light); }
+.gold-frame-corner.bl { bottom: -12px; left: -12px; border-bottom: 2.5px solid var(--gold-light); border-left: 2.5px solid var(--gold-light); }
+.gold-frame-corner.br { bottom: -12px; right: -12px; border-bottom: 2.5px solid var(--gold-light); border-right: 2.5px solid var(--gold-light); }
+
+.frame-img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.frame-caption {
+  font-family: 'Cinzel', serif;
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); text-align: center;
+  margin-top: 10px;
+}
+
+@media (max-width: 640px) {
+  .dresscode-layout { flex-direction: column; align-items: center; }
+  .dresscode-frames { margin-top: 24px; }
+  .gold-frame { width: 130px; }
+}
