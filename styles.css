@@ -132,7 +132,7 @@ nav a.active::after{ transform: scaleX(1); }
 /* Title */
 .wedding-title {
   font-family: 'Great Vibes', cursive;
-  font-size: 44px; font-weight: 400; text-align: center; line-height: 1.15;
+  font-size: 54px; font-weight: 400; text-align: center; line-height: 1.15;
   background: linear-gradient(135deg,
     var(--gold-dark) 0%, var(--gold) 20%, var(--gold-light) 40%,
     var(--gold-bright) 50%, var(--gold-light) 60%, var(--gold) 80%, var(--gold-dark) 100%);
@@ -973,4 +973,21 @@ nav a.active::after{ transform: scaleX(1); }
   text-align: center;
   font-size: 16px;
   letter-spacing: 1.5px;
+}
+
+/* ══ SCHEDULE TIME — number cursive, PM normal ══════ */
+.sched-num {
+  font-family: 'Great Vibes', cursive;
+  font-size: 28px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.sched-ampm {
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  -webkit-text-fill-color: var(--gold);
+  vertical-align: middle;
+  margin-left: 2px;
 }
