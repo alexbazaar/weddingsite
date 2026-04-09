@@ -401,44 +401,14 @@
         <div class="pd-line"></div><div class="pd-lozenge"></div><div class="pd-line r"></div>
       </div>
 
-      <div class="rsvp-form" id="rsvpForm">
-        <div class="f-group">
-          <label class="f-label" for="guestName">Your Full Name</label>
-          <input class="f-input" id="guestName" type="text" placeholder="Enter your name" autocomplete="off"/>
-        </div>
-        <div class="f-group">
-          <p class="attend-q">Will you be able to attend?</p>
-          <div class="radio-row">
-            <label class="r-opt">
-              <input type="radio" name="attendance" value="yes"/>
-              <div class="r-box"></div>
-              <span class="r-text">Yes, joyfully!</span>
-            </label>
-            <label class="r-opt">
-              <input type="radio" name="attendance" value="no"/>
-              <div class="r-box"></div>
-              <span class="r-text">Regretfully, no</span>
-            </label>
-          </div>
-        </div>
-        <div class="f-group">
-          <label class="f-label" for="dietary">Dietary Restrictions</label>
-          <textarea class="f-textarea" id="dietary" placeholder="Please note any dietary restrictions or allergies…"></textarea>
-        </div>
-        <button class="btn-submit" onclick="submitRSVP()">Submit RSVP</button>
+      <div class="gform-block">
+        <p class="gform-intro">Please click the button below to fill out our RSVP form.</p>
+        <a class="gform-btn" href="https://forms.gle/XrrozdWMcZu9X55w8" target="_blank" rel="noopener">
+          ✦ &nbsp; Open RSVP Form &nbsp; ✦
+        </a>
+        <p class="gform-note">You will be taken to Google Forms. Your response is recorded securely and sent directly to the couple.</p>
       </div>
 
-      <div class="success-msg" id="successMsg">
-        <div class="s-icon">✦</div>
-        <h3>Thank You!</h3>
-        <p id="successText">We've received your RSVP.</p>
-        <button class="btn-submit" style="max-width:200px;margin:24px auto 0;display:block" onclick="resetRSVP()">Submit Another</button>
-      </div>
-
-      <div class="guest-panel">
-        <h3>Guest List</h3>
-        <div id="guestlistBody"><p class="guest-empty">No responses yet.</p></div>
-      </div>
     </div>
   </div>
 

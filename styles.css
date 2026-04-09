@@ -991,3 +991,51 @@ nav a.active::after{ transform: scaleX(1); }
   vertical-align: middle;
   margin-left: 2px;
 }
+
+/* ══ GOOGLE FORMS RSVP BLOCK ════════════════════════ */
+.gform-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 48px 32px;
+  background: rgba(42,10,20,0.65);
+  border: 1px solid rgba(201,168,76,0.28);
+  position: relative;
+  text-align: center;
+}
+.gform-block::before {
+  content: '';
+  position: absolute;
+  top: 10px; left: 10px; right: 10px; bottom: 10px;
+  border: 1px solid rgba(201,168,76,0.12);
+  pointer-events: none;
+}
+.gform-intro {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-style: italic;
+  color: var(--parchment); line-height: 1.6;
+}
+.gform-btn {
+  display: inline-block;
+  padding: 18px 48px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold), var(--gold-dark));
+  background-size: 250%;
+  font-family: 'Cinzel', serif;
+  font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--burg-deepest); font-weight: 700;
+  text-decoration: none;
+  transition: background-position 0.5s, transform 0.2s, box-shadow 0.3s;
+}
+.gform-btn:hover {
+  background-position: right;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(201,168,76,0.4);
+}
+.gform-btn:active { transform: translateY(0); }
+.gform-note {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px; font-style: italic;
+  color: var(--text-muted); line-height: 1.6;
+  max-width: 380px;
+}
