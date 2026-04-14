@@ -1143,7 +1143,7 @@ nav a.active::after{ transform: scaleX(1); }
 /* ══ WEDDING DATE LINE (Home page) ═════════════════ */
 .wedding-date-line {
   font-family: 'Great Vibes', cursive;
-  font-size: 38px;
+  font-size: 44px;
   background: linear-gradient(135deg,
     var(--gold-dark) 0%, var(--gold) 25%, var(--gold-light) 50%,
     var(--gold) 75%, var(--gold-dark) 100%);
@@ -1151,6 +1151,6 @@ nav a.active::after{ transform: scaleX(1); }
   -webkit-text-fill-color: transparent;
   background-clip: text;
   text-align: center;
-  margin-top: 18px;
+  margin-top: 6px;
   filter: drop-shadow(0 1px 4px rgba(0,0,0,0.4));
 }
