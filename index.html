@@ -389,7 +389,7 @@
       </div>
 
       <div class="gform-block">
-        <p class="gform-intro">Please click the button below to fill out our RSVP form.</p>
+        <p class="gform-intro">Please confirm your RSVP on or before May 28, 2026.</p>
         <a class="gform-btn" href="https://forms.gle/XrrozdWMcZu9X55w8" target="_blank" rel="noopener">
           ✦ &nbsp; Open RSVP Form &nbsp; ✦
         </a>
@@ -478,7 +478,7 @@
       </div>
 
       <div class="info-block">
-        <h3>🗺️ Tour Spots to Visit in Manila</h3>
+        <h3>🗺️ Tourist Spots in Manila</h3>
 
         <div class="tour-grid">
 
@@ -573,14 +573,14 @@
   </div>
 
   <!-- ══ FLOATING MUSIC PLAYER ══════════════════════ -->
-  <audio id="weddingSong" loop>
+  <audio id="weddingSong" loop autoplay>
     <source src="wedding-song.mp3" type="audio/mpeg"/>
   </audio>
 
   <div class="music-player" id="musicPlayer" title="Kay Tagal Kitang Hinintay — Spongecola">
-    <button class="music-btn" id="musicBtn" onclick="toggleMusic()" aria-label="Toggle music">
-      <span class="music-icon" id="musicIcon">♪</span>
-      <span class="music-label" id="musicLabel">Play</span>
+    <button class="music-btn playing" id="musicBtn" onclick="toggleMusic()" aria-label="Toggle music">
+      <span class="music-icon" id="musicIcon">♫</span>
+      <span class="music-label" id="musicLabel">Pause</span>
     </button>
     <div class="music-tooltip">Kay Tagal Kitang Hinintay<br><span>Spongecola</span></div>
   </div>
@@ -588,26 +588,61 @@
   <script src="script.js"></script>
   <script async src="//www.instagram.com/embed.js"></script>
   <script>
-    const audio   = document.getElementById('weddingSong');
-    const btn     = document.getElementById('musicBtn');
-    const icon    = document.getElementById('musicIcon');
-    const label   = document.getElementById('musicLabel');
-    let playing   = false;
+    const audio = document.getElementById('weddingSong');
+    const btn   = document.getElementById('musicBtn');
+    const icon  = document.getElementById('musicIcon');
+    const label = document.getElementById('musicLabel');
+
+    // Start as playing state visually
+    let playing = true;
+
+    // Autoplay: browsers require a user gesture first.
+    // We attempt autoplay immediately, then fall back to
+    // playing on the first click/touch anywhere on the page.
+    audio.volume = 0.75;
+
+    const attemptAutoplay = () => {
+      audio.play().then(() => {
+        setPlaying(true);
+      }).catch(() => {
+        // Browser blocked autoplay — wait for first interaction
+        setPlaying(false);
+        const startOnInteraction = () => {
+          audio.play().then(() => {
+            setPlaying(true);
+            document.removeEventListener('click', startOnInteraction);
+            document.removeEventListener('touchstart', startOnInteraction);
+          }).catch(() => {});
+        };
+        document.addEventListener('click', startOnInteraction);
+        document.addEventListener('touchstart', startOnInteraction);
+      });
+    };
+
+    function setPlaying(state) {
+      playing = state;
+      if (playing) {
+        icon.textContent  = '♫';
+        label.textContent = 'Pause';
+        btn.classList.add('playing');
+      } else {
+        icon.textContent  = '♪';
+        label.textContent = 'Play';
+        btn.classList.remove('playing');
+      }
+    }
 
     function toggleMusic() {
       if (playing) {
         audio.pause();
-        icon.textContent  = '♪';
-        label.textContent = 'Play';
-        btn.classList.remove('playing');
+        setPlaying(false);
       } else {
         audio.play();
-        icon.textContent  = '♫';
-        label.textContent = 'Pause';
-        btn.classList.add('playing');
+        setPlaying(true);
       }
-      playing = !playing;
     }
+
+    attemptAutoplay();
   </script>
 </body>
 </html>
